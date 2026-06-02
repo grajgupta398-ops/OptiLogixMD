@@ -1,0 +1,11 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "clinic-logo",
+      "description": "Professional Medical Eye Clinic Logo",
+      "imageUrl": "https://picsum.photos/seed/eye123/200/200",
+      "imageHint": "medical eye"
+    }
+  ]
+}

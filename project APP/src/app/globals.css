@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 218 47% 19%;
+    --card: 0 0% 100%;
+    --card-foreground: 218 47% 19%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 218 47% 19%;
+    --primary: 218 47% 19%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 20% 98%;
+    --secondary-foreground: 218 47% 19%;
+    --muted: 210 20% 96%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 210 20% 96%;
+    --accent-foreground: 218 47% 19%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 218 47% 19%;
+    --chart-1: 218 47% 19%;
+    --chart-2: 199 89% 48%;
+    --chart-3: 173 58% 39%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+}
+
+.prescription-pad {
+  box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+  border: 1px solid #e2e8f0;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 10mm;
+  }
+  
+  html, body {
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background-color: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .no-print, [data-sidebar="sidebar"], header, [data-sidebar="trigger"] {
+    display: none !important;
+  }
+
+  .sidebar-inset {
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    display: block !important;
+  }
+
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    display: block !important;
+  }
+
+  .prescription-pad {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    position: relative !important;
+    border-radius: 0 !important;
+    display: block !important;
+  }
+
+  /* Force colors and backgrounds */
+  .bg-primary {
+    background-color: hsl(218 47% 19%) !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  .text-white {
+    color: white !important;
+  }
+
+  /* Compact spacing for print to ensure everything fits on 1 page */
+  .p-6, .p-8, .p-10 {
+    padding: 1rem !important;
+  }
+  
+  .space-y-6 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.75rem !important;
+  }
+
+  .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+    margin-top: 0.5rem !important;
+  }
+
+  .grid {
+    gap: 0.75rem !important;
+  }
+
+  /* Fixed parsing error by escaping Tailwind arbitrary value class names */
+  label, .text-\[10px\], .text-\[9px\] {
+    font-size: 8px !important;
+  }
+
+  h2 {
+    font-size: 1.5rem !important;
+  }
+
+  h1 {
+    font-size: 1.25rem !important;
+  }
+
+  /* Hide AI Insights from print completely */
+  .animate-in {
+    display: none !important;
+  }
+
+  /* Prevent section splitting */
+  .grid, table, .space-y-4 {
+    page-break-inside: avoid;
+  }
+}

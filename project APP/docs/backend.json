@@ -1,0 +1,119 @@
+
+{
+  "entities": {
+    "Patient": {
+      "title": "Patient",
+      "description": "Patient record",
+      "type": "object",
+      "properties": {
+        "patientDisplayId": { "type": "string", "description": "Formatted ID like AGEC-0001" },
+        "name": { "type": "string" },
+        "mobile": { "type": "string" },
+        "ageSex": { "type": "string" },
+        "lastVisit": { "type": "string", "format": "date" }
+      },
+      "required": ["name", "mobile"]
+    },
+    "Prescription": {
+      "title": "Prescription",
+      "description": "Eye examination and prescription record",
+      "type": "object",
+      "properties": {
+        "patientId": { "type": "string" },
+        "patientDisplayId": { "type": "string" },
+        "patientName": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "vn": { 
+          "type": "object",
+          "properties": {
+            "od": { "type": "string" },
+            "os": { "type": "string" }
+          }
+        },
+        "ph": { 
+          "type": "object",
+          "properties": {
+            "od": { "type": "string" },
+            "os": { "type": "string" }
+          }
+        },
+        "nv": { 
+          "type": "object",
+          "properties": {
+            "od": { "type": "string" },
+            "os": { "type": "string" }
+          }
+        },
+        "retinoscopy": { 
+          "type": "object",
+          "properties": {
+            "od": { "type": "string" },
+            "os": { "type": "string" }
+          }
+        },
+        "iop": { 
+          "type": "object",
+          "properties": {
+            "od": { "type": "string" },
+            "os": { "type": "string" }
+          }
+        },
+        "re": { "type": "object" },
+        "le": { "type": "object" },
+        "advice": { "type": "string" },
+        "meds": { "type": "string" },
+        "lensOptions": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Patient appointment",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "time": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "type": { "type": "string" },
+        "status": { "type": "string" }
+      }
+    },
+    "FollowUp": {
+      "title": "Follow Up",
+      "description": "Patient follow-up reminder",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "due": { "type": "string" },
+        "reason": { "type": "string" },
+        "lastVisit": { "type": "string" }
+      }
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/patients/{patientId}": {
+      "schema": "Patient",
+      "description": "Collection of patient demographic records"
+    },
+    "/prescriptions/{prescriptionId}": {
+      "schema": "Prescription",
+      "description": "Collection of eye examination prescriptions"
+    },
+    "/appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "Collection of clinic appointments"
+    },
+    "/followups/{followupId}": {
+      "schema": "FollowUp",
+      "description": "Collection of patient follow-up alerts"
+    },
+    "/metadata/counters": {
+      "schema": { "type": "object", "properties": { "patientSequence": { "type": "number" } } },
+      "description": "System counters for sequential IDs"
+    }
+  }
+}
